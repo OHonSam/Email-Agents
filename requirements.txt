@@ -1,0 +1,11 @@
+pandas
+litellm
+langgraph
+google
+google.genai
+google-api-core
+tenacity
+loguru
+dotenv
+requests
+# python==3.12.12
