@@ -1,6 +1,5 @@
 from langgraph.graph import StateGraph, END
 from agent_nodes.agent_state import AgentState
-from litellm import completion
 from agent_nodes.fetch_mail_node import fetch_mail
 from agent_nodes.classify_mail_node import classify_mail, route_classification
 from agent_nodes.extract_pdf_data_node import extract_pdf_data

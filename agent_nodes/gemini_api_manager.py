@@ -50,35 +50,31 @@ class ModelConfig:
     tpm_limit: int
 
     @classmethod
-    def get_config(cls, model: GeminiModel, is_paid: bool = True) -> 'ModelConfig':
+    def get_config(cls, model: GeminiModel, is_paid: bool = False) -> 'ModelConfig':
         if is_paid:
             configs = {
                 # Flash Models (High Throughput)
-                GeminiModel.GEMINI_2_5_FLASH:    (2_000, 1_000_000, 4_000_000),
+                # Pro Models (High Intelligence, Lower RPM)
+                # Preview Models (Often restricted even on Paid)
+
                 GeminiModel.GEMINI_2_FLASH:      (2_000, 1_000_000, 4_000_000),
                 GeminiModel.GEMINI_2_FLASH_LITE: (4_000, 1_000_000, 4_000_000),
-                GeminiModel.GEMINI_1_5_FLASH:    (2_000, 1_000_000, 4_000_000),
                 
-                # Pro Models (High Intelligence, Lower RPM)
+                GeminiModel.GEMINI_2_5_FLASH:    (2_000, 1_000_000, 4_000_000),
                 GeminiModel.GEMINI_2_5_PRO:      (1_000, 1_000_000, 4_000_000),
-                GeminiModel.GEMINI_1_5_PRO:      (1_000, 1_000_000, 4_000_000),
 
-                # Preview Models (Often restricted even on Paid)
-                # Note: 3.0 Preview limits are volatile. 
-                GeminiModel.GEMINI_3_FLASH:      (1_000, 1_000_000, 4_000_000), # Est.
-                GeminiModel.GEMINI_3_PRO:        (360,   1_000_000, 2_000_000), # Est.
+                GeminiModel.GEMINI_3_FLASH:      (1_000, 1_000_000, 4_000_000), 
+                GeminiModel.GEMINI_3_PRO:        (360,   1_000_000, 2_000_000), 
             }
         else:
             configs = {
-                GeminiModel.GEMINI_2_5_FLASH:    (15, 1_500, 1_000_000),
                 GeminiModel.GEMINI_2_FLASH:      (15, 1_500, 1_000_000),
                 GeminiModel.GEMINI_2_FLASH_LITE: (15, 1_500, 1_000_000),
-                GeminiModel.GEMINI_1_5_FLASH:    (15, 1_500, 1_000_000),
                 
+                GeminiModel.GEMINI_2_5_FLASH:    (5, 10_118, 1_000_000),
                 GeminiModel.GEMINI_2_5_PRO:      (2, 50, 32_000),
-                GeminiModel.GEMINI_1_5_PRO:      (2, 50, 32_000),
                 
-                GeminiModel.GEMINI_3_FLASH:      (10, 1_500, 1_000_000),
+                GeminiModel.GEMINI_3_FLASH:      (5, 10_118, 2_000_000),
                 GeminiModel.GEMINI_3_PRO:        (2, 50, 32_000),
             }
         
@@ -209,15 +205,15 @@ class ApiKeyManager:
 _MANAGER = None
 
 @lru_cache(maxsize=None)
-def get_manager(model_enum: GeminiModel) -> ApiKeyManager:
+def get_manager(model_enum: GeminiModel, is_paid: bool = False) -> ApiKeyManager:
     """Singleton-like accessor for the manager, initializing it if needed."""
     global _MANAGER
     if _MANAGER:
         return _MANAGER
 
     manager = ApiKeyManager()
-    config = ModelConfig.get_config(model_enum)
-    
+    config = ModelConfig.get_config(model_enum, is_paid=is_paid)
+
     # Initialize keys from environment
     # Looks for GEMINI_API_KEY_0, GEMINI_API_KEY_1, etc.
     idx = 0
@@ -262,7 +258,8 @@ def get_manager(model_enum: GeminiModel) -> ApiKeyManager:
 def generate_content_with_manager(
     prompt: str, 
     model_enum: GeminiModel = GeminiModel.GEMINI_2_FLASH,
-    attached_pdf_file: Optional[str | bytes] = None
+    attached_pdf_file: Optional[str | bytes] = None,
+    is_paid: bool = False
 ):
     """
     Generates content with rate limiting, load balancing, and PDF support.
@@ -272,7 +269,7 @@ def generate_content_with_manager(
         model_enum: The model to use.
         attached_pdf_file: Path to a PDF file (str) OR raw bytes of the PDF.
     """
-    manager = get_manager(model_enum)
+    manager = get_manager(model_enum=model_enum, is_paid=is_paid)
     client, limiter, idx = manager.get_client()
     
     if not client:
