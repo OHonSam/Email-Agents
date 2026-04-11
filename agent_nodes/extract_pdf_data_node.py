@@ -75,7 +75,7 @@ def litellm_completion_with_pdf(prompt: str, pdf_path: str):
         print(f"Failed to extract PDF data with LiteLLM: {e}")
         return None
 
-def extract_pdf_data(state: AgentState, llm_type: str = "litellm"):
+def extract_pdf_data(state: AgentState, llm_type: str = "gemini"):
     pdf_path = state.get("attachment_path")
     
     if not pdf_path:

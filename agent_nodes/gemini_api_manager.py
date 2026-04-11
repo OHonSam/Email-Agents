@@ -28,19 +28,17 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 class GeminiModel(Enum):
+    # --- Legacy / Deprecated Models ---
+    GEMINI_2_FLASH = "gemini-2.0-flash"       
+    GEMINI_2_FLASH_LITE = "gemini-2.0-flash-lite"  # Cost-effective, lightweight
+
     # --- Current Stable Models (Recommended) ---
     GEMINI_2_5_FLASH = "gemini-2.5-flash"          # High throughput, latest stable
     GEMINI_2_5_PRO = "gemini-2.5-pro"              # Reasoning, latest stable
-    GEMINI_2_FLASH_LITE = "gemini-2.0-flash-lite"  # Cost-effective, lightweight
 
     # --- Preview / Frontier Models ---
     GEMINI_3_FLASH = "gemini-3-flash-preview"      # Experimental, fast
     GEMINI_3_PRO = "gemini-3-pro-preview"          # Experimental, reasoning
-
-    # --- Legacy / Deprecated Models ---
-    # GEMINI_2_FLASH = "gemini-2.0-flash"            
-    # GEMINI_1_5_FLASH = "gemini-1.5-flash"
-    # GEMINI_1_5_PRO = "gemini-1.5-pro"
 
 @dataclass
 class ModelConfig:
