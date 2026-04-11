@@ -8,4 +8,7 @@ tenacity
 loguru
 dotenv
 requests
+schedule
+gspread 
+google-auth
 # python==3.12.12
