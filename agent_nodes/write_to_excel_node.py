@@ -2,6 +2,7 @@ from agent_nodes.agent_state import AgentState
 import pandas as pd
 import os
 
+
 def write_to_excel(state: AgentState):
     data = state.get("extracted_data")
     

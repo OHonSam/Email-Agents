@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from collections import deque
 from dataclasses import dataclass
 from enum import Enum
-from typing import List, Tuple, Optional, Any
+from typing import List, Tuple, Optional
 from functools import lru_cache
 from dotenv import load_dotenv
 load_dotenv()
@@ -38,9 +38,9 @@ class GeminiModel(Enum):
     GEMINI_3_PRO = "gemini-3-pro-preview"          # Experimental, reasoning
 
     # --- Legacy / Deprecated Models ---
-    GEMINI_2_FLASH = "gemini-2.0-flash"            # Will be deprecated Mar 2026
-    GEMINI_1_5_FLASH = "gemini-1.5-flash"
-    GEMINI_1_5_PRO = "gemini-1.5-pro"
+    # GEMINI_2_FLASH = "gemini-2.0-flash"            
+    # GEMINI_1_5_FLASH = "gemini-1.5-flash"
+    # GEMINI_1_5_PRO = "gemini-1.5-pro"
 
 @dataclass
 class ModelConfig:
@@ -257,7 +257,7 @@ def get_manager(model_enum: GeminiModel, is_paid: bool = False) -> ApiKeyManager
 )
 def generate_content_with_manager(
     prompt: str, 
-    model_enum: GeminiModel = GeminiModel.GEMINI_2_FLASH,
+    model_enum: GeminiModel = GeminiModel.GEMINI_3_FLASH,
     attached_pdf_file: Optional[str | bytes] = None,
     is_paid: bool = False
 ):
