@@ -1,9 +1,10 @@
 from agent_nodes.agent_state import AgentState
-import imaplib
 from loguru import logger
 from dotenv import load_dotenv
+from email.header import decode_header
 import email
 import os
+import imaplib
 
 
 load_dotenv()  # Load environment variables from .env file
@@ -28,6 +29,7 @@ def fetch_mail(state: AgentState):
         }
 
     # Default values in case of no email received or error
+    email_subject = ""
     email_content = ""
     has_attachment = False
     attachment_path = None
@@ -55,6 +57,13 @@ def fetch_mail(state: AgentState):
             for response_part in msg_data:
                 if isinstance(response_part, tuple):
                     msg = email.message_from_bytes(response_part[1])
+
+                    raw_subject = msg["Subject"]
+                    for part, encoding in decode_header(raw_subject):
+                        if isinstance(part, bytes):
+                            email_subject += part.decode(encoding or "utf-8", errors="ignore")
+                        else:
+                            email_subject += str(part)
 
                     # Parse the email structure
                     if msg.is_multipart():
@@ -105,7 +114,8 @@ def fetch_mail(state: AgentState):
 
     return AgentState(
         {
-            "email_content": email_content,
+            "email_subject": email_subject.strip(),
+            "email_content": email_content.strip(),
             "has_attachment": has_attachment,
             "attachment_path": attachment_path,
         }

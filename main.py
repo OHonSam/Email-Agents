@@ -24,13 +24,7 @@ if __name__ == "__main__":
 
     app = workflow.compile()
 
-    initial_state = AgentState(
-        email_content="",
-        has_attachment=False,
-        attachment_path=None,
-        is_relevant=False,
-        extracted_data=None
-    )
+    initial_state = AgentState()
     
     logger.info("Starting email processing workflow...")
     

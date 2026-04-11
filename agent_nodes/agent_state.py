@@ -2,8 +2,9 @@ from typing import TypedDict, Optional
 
 
 class AgentState(TypedDict):
-    email_content: str
-    has_attachment: bool
-    attachment_path: Optional[str]
-    is_relevant: bool
-    extracted_data: Optional[dict]
+    email_subject: str = ""
+    email_content: str = ""
+    has_attachment: bool = False
+    is_relevant: bool = False
+    attachment_path: Optional[str] = None
+    extracted_data: Optional[dict] = None
